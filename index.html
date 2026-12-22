@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajshahi Fashion House — DEMO Shop Site</title>
+<meta name="description" content="Rajshahi Fashion House (Demo) — Panjabi, Saree, Kurti, Shirt. Cash on Delivery, bKash/Nagad, Rajshahi te home delivery.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --maroon:#6d1420; --maroon2:#8f1d2c; --gold:#c9a227; --gold2:#e6c65c;
+    --ivory:#faf6ef; --card:#ffffff; --ink:#241a1c; --muted:#7a6a6e;
+    --green:#1e7d46; --wa:#25d366; --line:#eadfd2;
+    --shadow:0 6px 22px rgba(80,20,30,.10);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Bengali",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* DEMO ribbon */
+  .demo-bar{background:#1c1c1e;color:#ffd75e;text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.4px;padding:7px 10px}
+  .demo-bar span{color:#fff;font-weight:500}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;gap:10px;padding:11px 0}
+  .logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,var(--maroon),var(--maroon2));display:flex;align-items:center;justify-content:center;color:var(--gold2);font-family:Georgia,serif;font-size:21px;font-weight:700;box-shadow:var(--shadow)}
+  .brand h1{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.15;color:var(--maroon)}
+  .brand p{font-size:11.5px;color:var(--muted);letter-spacing:.3px}
+  .head .spacer{flex:1}
+  .cart-btn{position:relative;border:0;cursor:pointer;background:var(--maroon);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;display:flex;align-items:center;gap:7px;box-shadow:var(--shadow)}
+  .cart-btn:active{transform:scale(.97)}
+  .cart-count{background:var(--gold);color:#3a2a00;min-width:21px;height:21px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 5px}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 160% at 85% -20%,#a52a3c 0%,var(--maroon2) 38%,var(--maroon) 72%,#4d0d17 100%);color:#fff}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(340px 340px at 92% 18%,rgba(230,198,92,.28),transparent 65%),
+    radial-gradient(260px 260px at -6% 108%,rgba(230,198,92,.16),transparent 65%)}
+  .hero-in{position:relative;z-index:1;padding:38px 0 34px;text-align:center}
+  .hero .kicker{display:inline-block;border:1px solid rgba(230,198,92,.65);color:var(--gold2);font-size:11.5px;font-weight:700;letter-spacing:2.2px;padding:5px 14px;border-radius:999px;text-transform:uppercase}
+  .hero h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,7.5vw,52px);line-height:1.12;margin:16px 0 8px;font-weight:700}
+  .hero h2 em{font-style:normal;color:var(--gold2)}
+  .hero p.sub{max-width:560px;margin:0 auto;font-size:15.5px;color:#f6e3e6}
+  .hero .offer{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(255,255,255,.10);border:1px dashed rgba(230,198,92,.7);border-radius:14px;padding:10px 18px;font-size:15px}
+  .hero .offer b{color:var(--gold2);font-size:18px}
+  .hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:999px;border:0;cursor:pointer}
+  .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2a00;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .hero-stats{display:flex;justify-content:center;gap:0;margin-top:28px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+  .hero-stats div{flex:1;max-width:170px}
+  .hero-stats b{display:block;font-size:19px;color:var(--gold2);font-family:Georgia,serif}
+  .hero-stats span{font-size:11.5px;color:#efd9dc;letter-spacing:.4px}
+
+  /* Trust strip */
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-22px auto 0;position:relative;z-index:2}
+  .trust .t{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+  .trust .ic{width:38px;height:38px;margin:0 auto 7px;border-radius:11px;background:#f7ecdd;display:flex;align-items:center;justify-content:center}
+  .trust b{display:block;font-size:12.5px;line-height:1.3}
+  .trust span{font-size:11px;color:var(--muted)}
+  @media(max-width:560px){.trust{grid-template-columns:repeat(2,1fr)}}
+
+  /* Sections */
+  section{padding:38px 0 6px}
+  .sec-head{text-align:center;margin-bottom:20px}
+  .sec-head .small{color:var(--gold);font-weight:800;letter-spacing:2.4px;font-size:11px;text-transform:uppercase}
+  .sec-head h3{font-family:Georgia,serif;font-size:clamp(24px,5.5vw,34px);color:var(--maroon);margin-top:4px}
+  .sec-head p{color:var(--muted);font-size:14px;margin-top:4px}
+
+  /* Search + filters */
+  .tools{position:sticky;top:65px;z-index:40;background:var(--ivory);padding:10px 0 12px}
+  .search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 17px;box-shadow:0 3px 12px rgba(80,20,30,.05)}
+  .search input{border:0;outline:0;flex:1;font-size:15px;background:transparent;color:var(--ink);min-width:0}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:13.5px;padding:8px 17px;border-radius:999px;cursor:pointer}
+  .chip.active{background:var(--maroon);border-color:var(--maroon);color:#fff}
+
+  /* Products */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:8px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(80,20,30,.06);display:flex;flex-direction:column}
+  .thumb{position:relative;aspect-ratio:4/3.4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .thumb svg{width:58%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.22))}
+  .badge{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px}
+  .cat-tag{position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,.88);color:var(--maroon);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+  .card-body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .card-body h4{font-size:14.5px;line-height:1.35}
+  .stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+  .stars span{color:var(--muted);letter-spacing:0}
+  .price-row{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+  .price{font-size:18px;font-weight:800;color:var(--maroon)}
+  .old{font-size:13px;color:var(--muted);text-decoration:line-through}
+  .add{margin-top:auto;padding-top:10px}
+  .add button{width:100%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--maroon2),var(--maroon));color:#fff;font-weight:700;font-size:14px;padding:11px;border-radius:12px}
+  .add button:active{transform:scale(.98)}
+  .add button.added{background:var(--green)}
+  .empty{display:none;text-align:center;color:var(--muted);padding:34px 10px;font-size:15px}
+
+  /* How to order */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 14px;text-align:center;box-shadow:0 4px 16px rgba(80,20,30,.05)}
+  .step .n{width:40px;height:40px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3a2a00;font-family:Georgia,serif;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+  .step b{display:block;font-size:14px;margin-bottom:4px}
+  .step p{font-size:12.5px;color:var(--muted)}
+
+  /* Payment / info */
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:700px){.info-grid{grid-template-columns:1fr}}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(80,20,30,.05)}
+  .panel h4{font-family:Georgia,serif;color:var(--maroon);font-size:19px;margin-bottom:13px}
+  .pay-row{display:flex;gap:10px;flex-wrap:wrap}
+  .pay{flex:1;min-width:118px;border-radius:14px;padding:13px;text-align:center;color:#fff}
+  .pay b{display:block;font-size:16px}
+  .pay span{font-size:11.5px;opacity:.92}
+  .pay.bkash{background:linear-gradient(135deg,#e2136e,#b30f57)}
+  .pay.nagad{background:linear-gradient(135deg,#f6921e,#d96f06)}
+  .pay.cod{background:linear-gradient(135deg,#2e9e5b,#1e7d46)}
+  .panel ul{list-style:none;margin-top:14px}
+  .panel li{font-size:13.5px;color:#4c3d40;padding:5px 0 5px 24px;position:relative}
+  .panel li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+  .info-line{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .info-line:last-child{border-bottom:0}
+  .info-line .k{flex:0 0 104px;font-weight:700;color:var(--maroon)}
+  .info-line .v{color:#4c3d40}
+
+  /* CTA band */
+  .cta-band{margin:40px 0 0;background:linear-gradient(135deg,var(--maroon2),var(--maroon));border-radius:22px;color:#fff;text-align:center;padding:34px 20px;position:relative;overflow:hidden}
+  .cta-band::after{content:"";position:absolute;inset:0;background:radial-gradient(300px 200px at 90% 0%,rgba(230,198,92,.30),transparent 65%)}
+  .cta-band>*{position:relative;z-index:1}
+  .cta-band h3{font-family:Georgia,serif;font-size:clamp(22px,5vw,30px);margin-bottom:8px}
+  .cta-band p{color:#f6e3e6;font-size:14.5px;max-width:520px;margin:0 auto 20px}
+  .btn-wa{background:var(--wa);color:#07351a;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+  footer{margin-top:44px;background:#221014;color:#d9c3c7;padding:30px 0 96px;text-align:center;font-size:13px}
+  footer .fname{font-family:Georgia,serif;color:#fff;font-size:18px;margin-bottom:5px}
+  footer .demo-note{margin:14px auto 0;max-width:560px;border:1px dashed rgba(230,198,92,.55);color:var(--gold2);border-radius:12px;padding:11px 16px;font-size:13px}
+
+  /* Floating WhatsApp */
+  .wa-float{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.28);text-decoration:none}
+  .wa-float:active{transform:scale(.95)}
+
+  /* Cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(28,8,12,.55);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-radius:22px 22px 0 0;max-height:86vh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .3s ease;box-shadow:0 -12px 40px rgba(0,0,0,.3)}
+  @media(min-width:700px){.drawer{left:auto;width:440px;top:0;max-height:none;border-radius:0;transform:translateX(105%)}}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;align-items:center;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+  .drawer-head h4{font-family:Georgia,serif;color:var(--maroon);font-size:20px;flex:1}
+  .close-x{border:0;background:#f4e9dc;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--maroon);font-weight:700}
+  .drawer-body{overflow-y:auto;padding:8px 20px}
+  .cart-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:center}
+  .cart-item .dot{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+  .cart-item .dot svg{width:28px}
+  .cart-item .ci-info{flex:1;min-width:0}
+  .cart-item b{font-size:13.5px;display:block;line-height:1.3}
+  .cart-item .ci-price{font-size:13px;color:var(--maroon);font-weight:700}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:15px;cursor:pointer;font-weight:700;color:var(--maroon)}
+  .qty span{font-weight:700;min-width:16px;text-align:center}
+  .cart-empty{text-align:center;color:var(--muted);padding:36px 6px;font-size:14.5px}
+  .drawer-foot{padding:14px 20px 20px;border-top:1px solid var(--line);background:#fffaf2}
+  .tot-row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:#4c3d40}
+  .tot-row.grand{font-size:17px;font-weight:800;color:var(--maroon);border-top:1px dashed var(--line);margin-top:7px;padding-top:10px}
+  .free-note{font-size:12.5px;color:var(--green);font-weight:600;text-align:center;margin:6px 0 2px}
+  .order-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:12px;background:var(--wa);color:#07351a;font-weight:800;font-size:16px;padding:15px;border-radius:14px;text-decoration:none}
+  .order-btn.disabled{opacity:.45;pointer-events:none}
+  .drawer-foot small{display:block;text-align:center;color:var(--muted);margin-top:9px;font-size:11.5px}
+
+  .toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,16px);background:#221014;color:#fff;font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">★ DEMO SITE ★ <span>— eta ekta demo. Apnar dokaner naam, product ar number diye emon site banano jabe.</span></div>
+
+<header>
+  <div class="wrap head">
+    <div class="logo">R</div>
+    <div class="brand">
+      <h1>Rajshahi Fashion House</h1>
+      <p>SAHEB BAZAR, RAJSHAHI • DEMO</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="cart-btn" onclick="openCart()" aria-label="Order list">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+      Order <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <span class="kicker">Eid Collection 2026</span>
+    <h2>Notun Poshak,<br><em>Rajshahi-r Ghore Ghore</em></h2>
+    <p class="sub">Panjabi, Saree, Kurti ar Shirt — premium quality, shothik daam. Order korun phone thekei, taka din product hate peye.</p>
+    <div class="offer">🎉 Eid Offer: <b>40% porjonto chhar</b> + ৳1,500+ order e FREE delivery</div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#products">Product Dekhun ↓</a>
+      <a class="btn btn-ghost" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum!%20Ami%20apnader%20dokane%20product%20niye%20jante%20chai." target="_blank" rel="noopener">WhatsApp e Order</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>5,000+</b><span>HAPPY CUSTOMER</span></div>
+      <div><b>4.9 ★</b><span>CUSTOMER RATING</span></div>
+      <div><b>24 Ghonta</b><span>RAJSHAHI DELIVERY</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="trust">
+    <div class="t"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6d1420" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></div><b>Cash on Delivery</b><span>Taka product hate peye</span></div>
+    <div class="t"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6d1420" stroke-width="2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><b>bKash / Nagad</b><span>Mobile banking e payment</span></div>
+    <div class="t"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6d1420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/></svg></div><b>Home Delivery</b><span>Rajshahi shohore 24 ghontay</span></div>
+    <div class="t"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#6d1420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><b>7 Diner Exchange</b><span>Size na mille bodli free</span></div>
+  </div>
+</div>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="small">Amader Collection</div>
+      <h3>Ajker Sera Product</h3>
+      <p>Pochondo hole "Order List e Din" chap din — tarpor WhatsApp e order pathan</p>
+    </div>
+
+    <div class="tools">
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a6a6e" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="Product khujun… (jemon: panjabi, saree)" oninput="renderProducts()">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyMsg">😔 Ei naam e kono product pawa gelo na.<br>Onno naam diye try korun, ba WhatsApp e jiggesh korun.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="small">Khub Sohoj</div>
+      <h3>Kivabe Order Korben?</h3>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Product Bachun</b><p>Pochonder poshak er "Order List e Din" button chap din</p></div>
+      <div class="step"><div class="n">2</div><b>WhatsApp e Pathan</b><p>Order list theke ek chap e WhatsApp e order chole jabe</p></div>
+      <div class="step"><div class="n">3</div><b>Confirm Korun</b><p>Amra call kore size ar address confirm korbo</p></div>
+      <div class="step"><div class="n">4</div><b>Hate Peye Taka Din</b><p>24 ghontay delivery, product dekhe tarpor payment</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="info-grid">
+      <div class="panel">
+        <h4>💳 Payment Method</h4>
+        <div class="pay-row">
+          <div class="pay bkash"><b>bKash</b><span>01XXX-XXXXXX</span></div>
+          <div class="pay nagad"><b>Nagad</b><span>01XXX-XXXXXX</span></div>
+          <div class="pay cod"><b>Cash</b><span>Delivery te taka</span></div>
+        </div>
+        <ul>
+          <li>Rajshahi shohore delivery charge matro ৳60</li>
+          <li>৳1,500 er beshi order e delivery ekdom FREE</li>
+          <li>Product e problem thakle 7 diner moddhe exchange</li>
+          <li>Size chart WhatsApp e pathiye dewa hobe</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4>🏪 Dokaner Tottho</h4>
+        <div class="info-line"><span class="k">Thikana</span><span class="v">Shop No. 12, Saheb Bazar, Rajshahi</span></div>
+        <div class="info-line"><span class="k">Khola Thake</span><span class="v">Protidin sokal 10ta — raat 9ta</span></div>
+        <div class="info-line"><span class="k">Shukrobar</span><span class="v">Bikal 3ta — raat 9ta</span></div>
+        <div class="info-line"><span class="k">Phone</span><span class="v">01XXX-XXXXXX (WhatsApp)</span></div>
+        <div class="info-line"><span class="k">Facebook</span><span class="v">facebook.com/yourshop</span></div>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <h3>Pochonder Poshak Ta Ekhoni Order Korun</h3>
+      <p>Eid er age stock shesh hoye jete pare. WhatsApp e message din — size, color ar daam shob jante parben.</p>
+      <a class="btn btn-wa" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum!%20Ami%20poshak%20order%20korte%20chai." target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="#07351a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        WhatsApp e Order Korun
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">Rajshahi Fashion House</div>
+    <div>Saheb Bazar, Rajshahi • Protidin sokal 10ta — raat 9ta</div>
+    <div class="demo-note">★ Eta ekta <b>DEMO site</b>. Apnar dokaner jonno emon website banate chaile jogajog korun — apnar naam, product, chhobi ar WhatsApp number diye live kore dewa hobe.</div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum!%20Ami%20poshak%20niye%20jante%20chai." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="29" height="29" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+</a>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Order list">
+  <div class="drawer-head">
+    <h4>🛍️ Apnar Order List</h4>
+    <button class="close-x" onclick="closeCart()" aria-label="Bondho korun">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="tot-row"><span>Product er mot</span><span id="subTotal">৳0</span></div>
+    <div class="tot-row"><span>Delivery charge (Rajshahi)</span><span id="delCharge">৳60</span></div>
+    <div class="free-note" id="freeNote"></div>
+    <div class="tot-row grand"><span>Sorbomot</span><span id="grandTotal">৳0</span></div>
+    <a class="order-btn disabled" id="waOrderBtn" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#07351a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      WhatsApp e Order Pathan
+    </a>
+    <small>Button chap dile order er list WhatsApp e toiri hoye jabe — shudhu Send chap diben.</small>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_NUMBER = "8801XXXXXXXXX"; // <-- dokaner WhatsApp number ekhane bosbe
+const DELIVERY = 60, FREE_OVER = 1500;
+
+const ICONS = {
+  panjabi:'<svg viewBox="0 0 100 100"><path d="M38 12 L20 22 L14 44 L26 48 L28 88 L72 88 L74 48 L86 44 L80 22 L62 12 Q50 22 38 12Z" fill="COLOR"/><path d="M46 20 L46 52 M54 20 L54 52" stroke="rgba(255,255,255,.55)" stroke-width="2.4"/><circle cx="50" cy="30" r="2.2" fill="#e6c65c"/><circle cx="50" cy="40" r="2.2" fill="#e6c65c"/><circle cx="50" cy="50" r="2.2" fill="#e6c65c"/></svg>',
+  saree:'<svg viewBox="0 0 100 100"><path d="M30 10 Q58 26 74 14 L84 88 L24 88 Q20 44 30 10Z" fill="COLOR"/><path d="M30 10 Q58 26 74 14 L77 34 Q54 46 27 30Z" fill="rgba(230,198,92,.85)"/><path d="M24 78 L84 78 L84 88 L24 88Z" fill="rgba(230,198,92,.85)"/></svg>',
+  kurti:'<svg viewBox="0 0 100 100"><path d="M38 12 L22 20 L16 40 L28 44 L26 88 L74 88 L72 44 L84 40 L78 20 L62 12 Q50 24 38 12Z" fill="COLOR"/><path d="M26 74 Q50 64 74 74 L74 88 L26 88Z" fill="rgba(255,255,255,.35)"/><circle cx="50" cy="38" r="4" fill="#e6c65c"/></svg>',
+  shirt:'<svg viewBox="0 0 100 100"><path d="M38 12 L16 24 L10 46 L26 50 L26 88 L74 88 L74 50 L90 46 L84 24 L62 12 L50 26Z" fill="COLOR"/><path d="M50 26 L50 88" stroke="rgba(255,255,255,.55)" stroke-width="2.4"/><circle cx="50" cy="40" r="2" fill="#fff"/><circle cx="50" cy="54" r="2" fill="#fff"/><circle cx="50" cy="68" r="2" fill="#fff"/></svg>',
+  tshirt:'<svg viewBox="0 0 100 100"><path d="M36 14 L14 28 L24 48 L32 42 L32 86 L68 86 L68 42 L76 48 L86 28 L64 14 Q50 26 36 14Z" fill="COLOR"/><circle cx="50" cy="56" r="11" fill="rgba(255,255,255,.4)"/></svg>',
+  jeans:'<svg viewBox="0 0 100 100"><path d="M28 12 L72 12 L76 88 L58 88 L50 44 L42 88 L24 88Z" fill="COLOR"/><rect x="28" y="12" width="44" height="9" fill="rgba(0,0,0,.22)"/><path d="M34 26 Q42 32 46 26 M66 26 Q58 32 54 26" stroke="rgba(255,255,255,.6)" stroke-width="2.4" fill="none"/></svg>',
+  hijab:'<svg viewBox="0 0 100 100"><path d="M50 8 Q78 8 80 44 Q82 76 88 90 L12 90 Q18 76 20 44 Q22 8 50 8Z" fill="COLOR"/><ellipse cx="50" cy="42" rx="15" ry="19" fill="#f2d5c4"/><path d="M35 42 Q35 22 50 22 Q65 22 65 42 Q65 30 50 29 Q35 30 35 42Z" fill="rgba(0,0,0,.18)"/></svg>',
+  frock:'<svg viewBox="0 0 100 100"><path d="M40 12 L28 20 L34 38 L20 86 Q50 96 80 86 L66 38 L72 20 L60 12 Q50 20 40 12Z" fill="COLOR"/><rect x="33" y="38" width="34" height="7" rx="3" fill="#e6c65c"/><circle cx="50" cy="58" r="3.4" fill="rgba(255,255,255,.75)"/><circle cx="38" cy="72" r="3" fill="rgba(255,255,255,.6)"/><circle cx="62" cy="72" r="3" fill="rgba(255,255,255,.6)"/></svg>',
+  blazer:'<svg viewBox="0 0 100 100"><path d="M36 12 L18 22 L14 88 L86 88 L82 22 L64 12 L50 44Z" fill="COLOR"/><path d="M50 44 L42 88 L58 88Z" fill="#f4efe6"/><path d="M50 52 L46 66 L50 84 L54 66Z" fill="#8f1d2c"/><circle cx="34" cy="66" r="2.2" fill="#e6c65c"/><circle cx="66" cy="66" r="2.2" fill="#e6c65c"/></svg>',
+  hoodie:'<svg viewBox="0 0 100 100"><path d="M50 8 Q68 8 70 28 L84 38 L78 58 L72 54 L72 88 L28 88 L28 54 L22 58 L16 38 L30 28 Q32 8 50 8Z" fill="COLOR"/><path d="M38 30 Q50 40 62 30 Q60 16 50 16 Q40 16 38 30Z" fill="rgba(0,0,0,.22)"/><rect x="38" y="68" width="24" height="14" rx="4" fill="rgba(255,255,255,.3)"/></svg>',
+  kameez:'<svg viewBox="0 0 100 100"><path d="M38 12 L22 20 L16 42 L28 46 L27 78 L73 78 L72 46 L84 42 L78 20 L62 12 Q50 24 38 12Z" fill="COLOR"/><path d="M34 80 L46 80 L45 92 L35 92Z M54 80 L66 80 L65 92 L55 92Z" fill="COLOR" opacity=".72"/><path d="M27 64 Q50 55 73 64 L73 78 L27 78Z" fill="rgba(230,198,92,.8)"/></svg>',
+  shoes:'<svg viewBox="0 0 100 100"><path d="M10 66 Q10 52 26 48 L44 34 Q50 30 56 36 L66 46 Q88 52 90 62 L90 70 L10 70Z" fill="COLOR"/><rect x="8" y="70" width="84" height="9" rx="4" fill="#f4efe6"/><path d="M40 44 L52 52 M47 38 L59 46" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>'
+};
+
+const PRODUCTS = [
+  {id:1,  name:"Premium Cotton Panjabi — Maroon", cat:"Cheleder",  price:1450, old:2200, icon:"panjabi", bg:"linear-gradient(140deg,#f3e2d8,#e8cdbd)", color:"#7a1f2b", rating:"4.9", reviews:212},
+  {id:2,  name:"Jamdani Saree — Lal Sonali Paar", cat:"Meyeder",   price:2850, old:4500, icon:"saree",   bg:"linear-gradient(140deg,#f7e3e6,#efcdd4)", color:"#a31621", rating:"5.0", reviews:168},
+  {id:3,  name:"Georgette Kurti — Ful Design",    cat:"Meyeder",   price:1150, old:1800, icon:"kurti",   bg:"linear-gradient(140deg,#e6ecf7,#ccd9ef)", color:"#2f5aa8", rating:"4.8", reviews:143},
+  {id:4,  name:"Formal Shirt — Sky Blue",         cat:"Cheleder",  price:950,  old:1400, icon:"shirt",   bg:"linear-gradient(140deg,#e2f0f4,#c4e0ea)", color:"#3a7ca5", rating:"4.7", reviews:98},
+  {id:5,  name:"Cotton T-Shirt — Premium Fit",    cat:"Cheleder",  price:550,  old:850,  icon:"tshirt",  bg:"linear-gradient(140deg,#e9f4e4,#cfe6c4)", color:"#3d7a35", rating:"4.8", reviews:320},
+  {id:6,  name:"Slim Fit Jeans Pant — Denim",     cat:"Cheleder",  price:1350, old:1950, icon:"jeans",   bg:"linear-gradient(140deg,#e3e7f2,#c6cfe6)", color:"#2c4470", rating:"4.7", reviews:187},
+  {id:7,  name:"Premium Chiffon Hijab — Golapi",  cat:"Meyeder",   price:450,  old:700,  icon:"hijab",   bg:"linear-gradient(140deg,#f9e8ef,#f2cfdd)", color:"#c2507e", rating:"4.9", reviews:256},
+  {id:8,  name:"Bachchader Party Frock — 4-8 Bochor", cat:"Bachchader", price:850, old:1300, icon:"frock", bg:"linear-gradient(140deg,#fdf0dc,#f7ddae)", color:"#d97706", rating:"4.9", reviews:87},
+  {id:9,  name:"Slim Fit Blazer — Navy Blue",     cat:"Cheleder",  price:3250, old:4800, icon:"blazer",  bg:"linear-gradient(140deg,#e6e8f0,#c9cede)", color:"#232c4d", rating:"4.8", reviews:64},
+  {id:10, name:"Winter Hoodie — Fleece Cotton",   cat:"Cheleder",  price:1250, old:1850, icon:"hoodie",  bg:"linear-gradient(140deg,#eee7f5,#d9cbee)", color:"#5b3a8e", rating:"4.8", reviews:154},
+  {id:11, name:"Salwar Kameez Set — 3 Piece",     cat:"Meyeder",   price:1950, old:2900, icon:"kameez",  bg:"linear-gradient(140deg,#e4f2ee,#c2e2d6)", color:"#17705c", rating:"4.9", reviews:201},
+  {id:12, name:"Running Sneakers — Comfort Sole", cat:"Bachchader",price:1650, old:2400, icon:"shoes",   bg:"linear-gradient(140deg,#f6e9e2,#eccdb9)", color:"#b3541e", rating:"4.7", reviews:119}
+];
+
+const CATS = ["Sob Product","Cheleder","Meyeder","Bachchader"];
+let activeCat = "Sob Product";
+let cart = {}; // id -> qty
+
+const fmt = n => "৳" + n.toLocaleString("en-IN");
+const icon = p => ICONS[p.icon].replaceAll("COLOR", p.color);
+
+function renderChips(){
+  document.getElementById("chips").innerHTML = CATS.map(c =>
+    `<button class="chip ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function setCat(c){ activeCat = c; renderChips(); renderProducts(); }
+
+function renderProducts(){
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = PRODUCTS.filter(p =>
+    (activeCat==="Sob Product" || p.cat===activeCat) &&
+    (q==="" || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+  document.getElementById("grid").innerHTML = list.map(p => {
+    const off = Math.round((1 - p.price/p.old) * 100);
+    const inCart = cart[p.id] || 0;
+    return `<article class="card">
+      <div class="thumb" style="background:${p.bg}">${icon(p)}
+        <span class="badge">${off}% CHHAR</span><span class="cat-tag">${p.cat}</span>
+      </div>
+      <div class="card-body">
+        <h4>${p.name}</h4>
+        <div class="stars">★★★★★ <span>${p.rating} (${p.reviews} review)</span></div>
+        <div class="price-row"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span></div>
+        <div class="add"><button class="${inCart?'added':''}" onclick="addToCart(${p.id}, this)">${inCart ? "✓ List e ache ("+inCart+") — Aro Din" : "🛒 Order List e Din"}</button></div>
+      </div>
+    </article>`;
+  }).join("");
+  document.getElementById("emptyMsg").style.display = list.length ? "none" : "block";
+}
+
+function addToCart(id, btn){
+  cart[id] = (cart[id] || 0) + 1;
+  const p = PRODUCTS.find(x => x.id === id);
+  showToast("✓ " + p.name.split("—")[0].trim() + " order list e jog holo");
+  renderProducts(); renderCart();
+}
+function changeQty(id, d){
+  cart[id] = (cart[id] || 0) + d;
+  if (cart[id] <= 0) delete cart[id];
+  renderProducts(); renderCart();
+}
+
+function cartTotals(){
+  let sub = 0, count = 0;
+  for (const [id, qty] of Object.entries(cart)){
+    const p = PRODUCTS.find(x => x.id == id);
+    sub += p.price * qty; count += qty;
+  }
+  const del = sub === 0 ? 0 : (sub >= FREE_OVER ? 0 : DELIVERY);
+  return {sub, del, total: sub + del, count};
+}
+
+function renderCart(){
+  const t = cartTotals();
+  document.getElementById("cartCount").textContent = t.count;
+  const body = document.getElementById("cartBody");
+  const ids = Object.keys(cart);
+  if (!ids.length){
+    body.innerHTML = `<div class="cart-empty">🛍️ Order list ekhono khali.<br>Product theke pochonder poshak jog korun.</div>`;
+  } else {
+    body.innerHTML = ids.map(id => {
+      const p = PRODUCTS.find(x => x.id == id);
+      return `<div class="cart-item">
+        <div class="dot" style="background:${p.bg}">${icon(p)}</div>
+        <div class="ci-info"><b>${p.name}</b><span class="ci-price">${fmt(p.price)} × ${cart[id]} = ${fmt(p.price*cart[id])}</span></div>
+        <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><span>${cart[id]}</span><button onclick="changeQty(${p.id},1)">+</button></div>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("subTotal").textContent = fmt(t.sub);
+  document.getElementById("delCharge").textContent = t.sub===0 ? fmt(DELIVERY) : (t.del===0 ? "FREE 🎉" : fmt(t.del));
+  document.getElementById("grandTotal").textContent = fmt(t.total);
+  const note = document.getElementById("freeNote");
+  if (t.sub > 0 && t.sub < FREE_OVER) note.textContent = "Aro " + fmt(FREE_OVER - t.sub) + " er product nile delivery FREE!";
+  else if (t.sub >= FREE_OVER) note.textContent = "🎉 Apni FREE delivery peyechen!";
+  else note.textContent = "";
+
+  const btn = document.getElementById("waOrderBtn");
+  if (t.count === 0){ btn.classList.add("disabled"); btn.href = "#"; }
+  else {
+    btn.classList.remove("disabled");
+    let msg = "Assalamu alaikum! Ami order korte chai:\n\n";
+    ids.forEach((id,i) => {
+      const p = PRODUCTS.find(x => x.id == id);
+      msg += (i+1) + ". " + p.name + " × " + cart[id] + " = " + fmt(p.price*cart[id]) + "\n";
+    });
+    msg += "\nProduct er mot: " + fmt(t.sub);
+    msg += "\nDelivery charge: " + (t.del===0 ? "FREE" : fmt(t.del));
+    msg += "\nSorbomot: " + fmt(t.total);
+    msg += "\n\nAmar naam: \nThikana: \nPhone: ";
+    btn.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  }
+}
+
+function openCart(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeCart(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+let toastTimer;
+function showToast(text){
+  const el = document.getElementById("toast");
+  el.textContent = text; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+renderChips(); renderProducts(); renderCart();
+</script>
+</body>
+</html>
